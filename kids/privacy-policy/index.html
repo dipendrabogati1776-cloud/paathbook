@@ -5,24 +5,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Privacy Policy for PaathBook Kids, an ad-free early childhood learning application." />
-  <title>Privacy Policy | PaathBook Kids</title>
+    content="Privacy Policy for Pathbook Kids, an ad-free early childhood learning application for ages 3–10." />
+  <title>Privacy Policy | Pathbook Kids</title>
+  <link rel="icon" type="image/png" href="/kids/assets/kids-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #050505;
-      --surface: #0e0e10;
-      --surface-high: #141418;
-      --text: #f8f7ff;
-      --muted-strong: #c6c3d7;
-      --muted: #8d89a3;
-      --purple: #ff8c00;
-      --blue: #6c63ff;
-      --red: #ff4d6d;
-      --success: #40dfa2;
-      --primary-gradient: linear-gradient(135deg, var(--purple), #ffb347);
-      --brand-gradient: linear-gradient(135deg, var(--purple), var(--blue));
-      --border-gradient: linear-gradient(135deg, rgba(255, 140, 0, 0.7), rgba(108, 99, 255, 0.55), rgba(255, 140, 0, 0.35));
+      --bg-top: #fff9e6;
+      --bg-mid: #ffedb3;
+      --bg-bot: #ffe099;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --muted-soft: #64748b;
+      --primary: #ff8c00;
+      --primary-dark: #cc6f00;
+      --secondary: #6c63ff;
+      --stories: #22b8cf;
+      --explore: #51cf66;
+      --border: rgba(255, 140, 0, 0.22);
+      --shadow: 0 12px 32px rgba(204, 111, 0, 0.10);
     }
 
     * {
@@ -35,192 +40,246 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at 8% 0%, rgba(255, 140, 0, 0.20), transparent 24rem),
-        radial-gradient(circle at 92% 4%, rgba(108, 99, 255, 0.16), transparent 24rem),
-        radial-gradient(circle at 80% 58%, rgba(255, 77, 109, 0.08), transparent 28rem),
-        linear-gradient(180deg, var(--bg), #08080b 45%, var(--bg));
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      min-height: 100vh;
       line-height: 1.7;
     }
 
+    h1, h2, h3 {
+      font-family: "Fredoka", "Nunito", sans-serif;
+      margin-top: 0;
+    }
+
     a {
-      color: inherit;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 249, 230, 0.86);
+      border-bottom: 2px solid rgba(255, 140, 0, 0.15);
+    }
+
+    .nav-inner {
+      width: min(960px, calc(100% - 36px));
+      margin: 0 auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Fredoka", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(255, 140, 0, 0.25);
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid rgba(255, 140, 0, 0.28);
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
     .container {
-      width: min(960px, calc(100% - 40px));
+      width: min(960px, calc(100% - 36px));
       margin: 0 auto;
     }
 
     .hero {
-      padding: 72px 0 28px;
+      padding: 48px 0 22px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin: 0 0 18px;
-      color: #fff4e6;
-      background: rgba(255, 140, 0, 0.14);
-      border: 1px solid rgba(255, 140, 0, 0.38);
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--primary-dark);
+      background: #ffffff;
+      border: 2px solid rgba(255, 140, 0, 0.35);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 6px 14px;
       font-size: 13px;
-      font-weight: 850;
-      letter-spacing: 0.12em;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 99px;
-      background: var(--primary-gradient);
-      box-shadow: 0 0 18px rgba(255, 140, 0, 0.65);
-    }
-
-    h1,
-    h2,
-    p {
-      margin-top: 0;
+      font-weight: 800;
+      letter-spacing: 0.06em;
     }
 
     h1 {
-      max-width: 760px;
-      margin-bottom: 16px;
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 0.98;
-      letter-spacing: 0;
+      margin-bottom: 12px;
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.08;
+      color: var(--text);
     }
 
     h1 span {
-      display: block;
-      color: transparent;
-      background: var(--primary-gradient);
-      background-clip: text;
-      -webkit-background-clip: text;
+      color: var(--primary);
     }
 
     .intro {
       max-width: 720px;
-      color: var(--muted-strong);
+      color: var(--muted);
       font-size: 18px;
+      margin-bottom: 14px;
     }
 
     .effective-date {
       display: inline-flex;
-      margin-top: 12px;
       border-radius: 999px;
-      padding: 9px 13px;
-      color: var(--text);
-      background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        var(--brand-gradient) border-box;
-      border: 2px solid transparent;
+      padding: 8px 16px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), #ffa933);
       font-size: 14px;
-      font-weight: 850;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(255, 140, 0, 0.25);
     }
 
     .policy {
       display: grid;
       gap: 18px;
-      padding: 24px 0 72px;
+      padding: 20px 0 64px;
     }
 
     .card {
-      border-radius: 28px;
-      padding: 28px;
-      background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        var(--border-gradient) border-box;
-      border: 2px solid transparent;
-      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
+      border-radius: 26px;
+      padding: 26px 28px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     h2 {
-      margin-bottom: 12px;
-      font-size: 24px;
-      line-height: 1.2;
+      margin-bottom: 10px;
+      font-size: 22px;
+      color: var(--text);
     }
 
     p {
-      color: var(--muted-strong);
+      color: var(--muted);
+      margin-top: 0;
       margin-bottom: 10px;
     }
 
     ul {
-      margin: 12px 0 0;
-      padding-left: 20px;
-      color: var(--muted-strong);
+      margin: 10px 0 0;
+      padding-left: 22px;
+      color: var(--muted);
     }
 
     li {
-      margin-bottom: 7px;
+      margin-bottom: 6px;
+    }
+
+    code {
+      background: #fff3e0;
+      color: var(--primary-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.92em;
+      font-weight: 700;
     }
 
     .note {
       margin-top: 14px;
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 14px 16px;
-      color: var(--muted-strong);
-      background: rgba(255, 140, 0, 0.12);
-      border: 1px solid rgba(255, 140, 0, 0.28);
+      color: #1e293b;
+      background: #fff8e7;
+      border: 2px dashed rgba(255, 140, 0, 0.45);
+      font-weight: 600;
     }
 
     .contact-list {
       display: grid;
-      gap: 12px;
+      gap: 10px;
       margin-top: 14px;
     }
 
     .contact-list a {
       display: block;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 16px;
-      color: var(--muted-strong);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 140, 0, 0.22);
+      color: var(--primary-dark);
+      background: #fff9ef;
+      border: 2px solid rgba(255, 140, 0, 0.24);
       text-decoration: none;
       overflow-wrap: anywhere;
     }
 
     .footer {
-      border-top: 1px solid rgba(255, 140, 0, 0.18);
-      padding: 28px 0 42px;
-      color: var(--muted);
+      border-top: 2px solid rgba(255, 140, 0, 0.16);
+      padding: 26px 0 40px;
+      color: var(--muted-soft);
       text-align: center;
       font-size: 14px;
+      font-weight: 700;
     }
 
     @media (max-width: 640px) {
-      .container {
+      .container,
+      .nav-inner {
         width: min(100% - 28px, 960px);
       }
 
       .hero {
-        padding-top: 52px;
+        padding-top: 34px;
       }
 
       .card {
-        padding: 22px;
-        border-radius: 24px;
+        padding: 20px;
+        border-radius: 22px;
       }
     }
   </style>
 </head>
 
 <body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/kids">
+        <img src="/kids/assets/kids-icon.png" alt="Pathbook Kids Icon" />
+        <span>Pathbook Kids</span>
+      </a>
+      <a class="nav-back" href="/kids">← Back to Pathbook Kids</a>
+    </div>
+  </nav>
+
   <main>
     <header class="hero container">
-      <p class="eyebrow">PRIVACY POLICY</p>
-      <h1>PaathBook Kids <span>Privacy Policy</span></h1>
+      <p class="eyebrow">🔒 KID-SAFE PRIVACY POLICY</p>
+      <h1>Pathbook Kids <span>Privacy Policy</span></h1>
       <p class="intro">
-        PaathBook Kids is designed to provide a safe, ad-free early learning experience for children
-        ages 3–10. This Privacy Policy explains how information is handled when you and your child
-        use our application.
+        Pathbook Kids is designed to provide a safe, joyful, ad-free early learning experience
+        for children ages 3–10. This Privacy Policy explains how information is handled when you
+        and your child use our application.
       </p>
       <p class="effective-date">Effective Date: December 3, 2026</p>
     </header>
@@ -228,9 +287,9 @@
     <div class="policy container">
       <section class="card" aria-labelledby="introduction">
         <h2 id="introduction">1. Introduction</h2>
-        <p>Welcome to PaathBook Kids (<code>com.pathbook.kids.app</code>).</p>
+        <p>Welcome to Pathbook Kids (<code>com.pathbook.kids.app</code>).</p>
         <p>
-          Protecting children's privacy is our highest priority. By using PaathBook Kids, you agree
+          Protecting children's privacy is our highest priority. By using Pathbook Kids, you agree
           to the practices described in this Privacy Policy.
         </p>
       </section>
@@ -238,7 +297,7 @@
       <section class="card" aria-labelledby="information-we-collect">
         <h2 id="information-we-collect">2. Information Stored Locally on Your Device</h2>
         <p>
-          PaathBook Kids operates offline-first and does <strong>not</strong> collect or transmit
+          Pathbook Kids operates offline-first and does <strong>not</strong> collect or transmit
           personal information to our servers.
         </p>
         <p>To personalize learning on your device, the app stores the following locally in on-device storage:</p>
@@ -257,7 +316,7 @@
 
       <section class="card" aria-labelledby="personal-information">
         <h2 id="personal-information">3. No Accounts &amp; No Personal Data Collection</h2>
-        <p>PaathBook Kids does not require account creation or login.</p>
+        <p>Pathbook Kids does not require account creation or login.</p>
         <p>We do <strong>not</strong> collect, store, or share:</p>
         <ul>
           <li>Email addresses or phone numbers</li>
@@ -271,7 +330,7 @@
       <section class="card" aria-labelledby="permissions">
         <h2 id="permissions">4. Device Permissions</h2>
         <p>
-          PaathBook Kids minimizes device permissions and does not access your camera, contacts,
+          Pathbook Kids minimizes device permissions and does not access your camera, contacts,
           location, SMS, or call logs.
         </p>
         <ul>
@@ -289,7 +348,7 @@
 
       <section class="card" aria-labelledby="ads-and-purchases">
         <h2 id="ads-and-purchases">5. No Third-Party Ads &amp; Parental Gate</h2>
-        <p>PaathBook Kids is <strong>100% ad-free</strong>. We do not integrate third-party ad networks.</p>
+        <p>Pathbook Kids is <strong>100% ad-free</strong>. We do not integrate third-party ad networks.</p>
         <p>
           Parent-facing features—including Parent Zone analytics, screen time controls, curriculum
           settings, and external sharing of printable PDF worksheets or artwork—are protected behind
@@ -301,7 +360,7 @@
       <section class="card" aria-labelledby="third-party-services">
         <h2 id="third-party-services">6. Third-Party Services</h2>
         <p>
-          PaathBook Kids is distributed through Google Play Services and uses standard operating
+          Pathbook Kids is distributed through Google Play Services and uses standard operating
           system services (such as on-device Text-to-Speech and Speech Recognition) when invoked by
           the user. Each platform service is governed by its respective privacy policy.
         </p>
@@ -310,7 +369,7 @@
       <section class="card" aria-labelledby="childrens-privacy">
         <h2 id="childrens-privacy">7. Children's Privacy (COPPA &amp; Google Play Families)</h2>
         <p>
-          PaathBook Kids is built specifically for children ages 3–10 and complies with Google Play
+          Pathbook Kids is built specifically for children ages 3–10 and complies with Google Play
           Families and applicable children's privacy standards. We do not knowingly collect any
           personally identifiable information from children.
         </p>
@@ -323,7 +382,7 @@
       <section class="card" aria-labelledby="future-features">
         <h2 id="future-features">8. Future Features</h2>
         <p>
-          Future versions of PaathBook Kids may introduce optional parent-gated features such as
+          Future versions of Pathbook Kids may introduce optional parent-gated features such as
           cloud backup, parent accounts, or premium content subscriptions through Google Play
           Billing. If any future feature changes how information is collected or processed, this
           Privacy Policy will be updated before those features are released.
@@ -349,7 +408,7 @@
   </main>
 
   <footer class="footer">
-    © PaathBook Kids
+    © 2026 Pathbook Kids • Safe, Ad-Free Early Learning
   </footer>
 </body>
 
