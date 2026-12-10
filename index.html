@@ -151,6 +151,21 @@
       font-weight: 500;
     }
 
+    .links + .links {
+      margin-top: 12px;
+    }
+
+    .links a,
+    .links-label {
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .links-label {
+      color: #777;
+      margin-right: 2px;
+    }
+
     .footer {
       text-align: center;
       margin-top: 40px;
@@ -224,10 +239,16 @@
 
     <!-- Links -->
     <div class="links">
-      <a href="privacy-policy.html">Privacy Policy</a>
+      <span class="links-label">Our apps:</span>
+      <a href="/bhasa/">Pathbook Bhasa</a>
+      <a href="/kids/">Pathbook Kids</a>
       <a href="/election">2082 Election Result</a>
-      <a href="/admin">Admin</a>
+    </div>
+    <div class="links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
       <a href="mailto:dipendrabogati1776@gmail.com">Contact</a>
+      <a href="/admin">Admin</a>
     </div>
 
     <!-- Footer -->
