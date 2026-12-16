@@ -1,4 +1,5 @@
 google.com, pub-3445984702812829, DIRECT, f08c47fec0942fa0
+facebook.com, 1699495667706300, RESELLER, c3e20eee3f780d68
 
 # Unity Ads (mediated through AdMob)
 spinx.biz, 1373698903, RESELLER, 9f2711e9aaa9f992
