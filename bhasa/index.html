@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Paathbook Bhasa is a reading-first language learning app for Japanese, Korean, English, Nepali and Hindi." />
-  <title>Paathbook Bhasa - Learn Languages Through Reading</title>
+    content="Pathbook Bhasa is a reading-first language learning & exam prep app for Japanese, Korean, English, Nepali and Hindi — featuring EPS-TOPIK, TOPIK I, JLPT, NAT, JFT-Basic, IELTS mocks, Live 1v1 duels, and Weekly Rankings." />
+  <title>Pathbook Bhasa - Learn Languages &amp; Prepare for Exams</title>
 
   <style>
     :root {
@@ -408,11 +408,11 @@
 
     .app-bottom-nav {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       margin-top: 18px;
-      border-radius: 28px;
-      padding: 12px;
+      border-radius: 24px;
+      padding: 8px;
       background:
         linear-gradient(rgba(27, 20, 35, 0.94), rgba(27, 20, 35, 0.94)) padding-box,
         var(--brand-gradient) border-box;
@@ -422,10 +422,101 @@
     .app-bottom-nav span {
       display: grid;
       place-items: center;
-      min-height: 50px;
-      border-radius: 19px;
+      min-height: 44px;
+      border-radius: 14px;
       color: var(--muted);
-      font-weight: 900;
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      margin-left: 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      vertical-align: middle;
+    }
+
+    .online-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+    }
+
+    .arena-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .arena-card {
+      padding: 24px;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 14rem),
+        linear-gradient(145deg, rgba(16, 22, 34, 0.96), rgba(14, 14, 18, 0.98)) padding-box,
+        linear-gradient(135deg, rgba(56, 189, 248, 0.6), rgba(143, 91, 255, 0.5)) border-box;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
+    }
+
+    .arena-card h3 {
+      margin: 14px 0 8px;
+      font-size: 20px;
+    }
+
+    .arena-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .exam-card {
+      padding: 24px;
+    }
+
+    .exam-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .exam-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .social-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .social-link-row strong {
+      color: var(--text);
+    }
+
+    .social-link-row small {
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .app-bottom-nav .active {
@@ -847,6 +938,8 @@
 
       .language-grid,
       .feature-grid,
+      .arena-panel,
+      .exam-grid,
       .why-grid,
       .coming-grid,
       .timeline {
@@ -878,6 +971,8 @@
       .choice-panel,
       .language-grid,
       .feature-grid,
+      .arena-panel,
+      .exam-grid,
       .why-grid,
       .coming-grid,
       .timeline {
@@ -986,16 +1081,17 @@
     <nav class="nav" aria-label="Primary navigation">
       <div class="nav-inner">
         <a class="brand" href="../">
-          <img src="../assets/app_icon.png" alt="Paathbook icon" />
+          <img src="../assets/app_icon.png" alt="Pathbook Bhasa icon" />
           <span>
-            Paathbook Bhasa
-            <small>Learn through reading</small>
+            Pathbook Bhasa
+            <small>Read, practice &amp; ace exams</small>
           </span>
         </a>
         <div class="nav-links">
           <a href="#about">About</a>
-          <a href="#languages">Languages</a>
           <a href="#features">Features</a>
+          <a href="#exams">Exams</a>
+          <a href="#online-arena">Online Arena</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </div>
@@ -1006,71 +1102,72 @@
       <section class="hero section" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">PAATHBOOK BHASA</p>
-            <h1 id="hero-title">Learn Languages <span>Through Reading</span></h1>
+            <p class="eyebrow">PATHBOOK BHASA</p>
+            <h1 id="hero-title">Learn Languages <span>&amp; Ace Your Exams</span></h1>
             <p class="hero-copy">
-              Master Japanese, Korean, English, Nepali and Hindi by reading stories,
-              conversations, vocabulary and interactive lessons.
+              Master Japanese, Korean, English, Nepali and Hindi with reading-first lessons,
+              full EPS-TOPIK, JLPT, NAT, JFT-Basic &amp; IELTS mock tests, Live 1v1 duels,
+              and weekly Top-50 rankings.
             </p>
             <div class="actions">
               <a class="play-button" href="https://play.google.com/store/apps/details?id=com.pathbook.bhasa.app" target="_blank" rel="noopener noreferrer" aria-label="Get Pathbook Bhasa on Google Play">
                 <img src="../assets/google-play-badge.png" alt="Get it on Google Play" />
                 <span>Free download</span>
               </a>
-              <a class="secondary-button" href="#about">Learn More</a>
+              <a class="secondary-button" href="#exams">Explore Features</a>
             </div>
           </div>
 
-          <div class="phone-panel" aria-label="Paathbook Bhasa app preview">
+          <div class="phone-panel" aria-label="Pathbook Bhasa app preview">
             <div class="app-screen">
               <div class="app-top">
                 <img src="../assets/app_icon.png" alt="" />
-                <strong class="app-title">Paathbook Bhasa</strong>
+                <strong class="app-title">Pathbook Bhasa</strong>
                 <span class="device-dot" aria-hidden="true"></span>
               </div>
 
               <div class="language-switch">
                 <div class="language-box">
                   <span>Known</span>
-                  <strong>Hindi</strong>
+                  <strong>Nepali</strong>
                 </div>
                 <div class="language-box">
                   <span>Learning</span>
-                  <strong>Japanese</strong>
+                  <strong>Korean</strong>
                 </div>
               </div>
 
               <h2 class="app-section-title">Continue Learning</h2>
               <div class="app-menu">
                 <div class="app-menu-item">
-                  <div class="app-menu-icon">ABC</div>
+                  <div class="app-menu-icon">🎯</div>
                   <div>
-                    <strong>Alphabets</strong>
-                    <span>Start with the writing system</span>
+                    <strong>Mock Exams</strong>
+                    <span>EPS-TOPIK, JLPT, JFT &amp; IELTS</span>
                   </div>
                   <em>›</em>
                 </div>
                 <div class="app-menu-item">
-                  <div class="app-menu-icon">#</div>
+                  <div class="app-menu-icon">⚔</div>
                   <div>
-                    <strong>Numbers</strong>
-                    <span>Learn counting and digits</span>
+                    <strong>Online Arena</strong>
+                    <span>Live 1v1 &amp; Weekly Top 50</span>
                   </div>
                   <em>›</em>
                 </div>
                 <div class="app-menu-item">
                   <div class="app-menu-icon">📖</div>
                   <div>
-                    <strong>Vocabulary</strong>
-                    <span>Learn the most common words</span>
+                    <strong>Vocabulary &amp; Kanji</strong>
+                    <span>Flashcards, SRS &amp; Word of the Day</span>
                   </div>
                   <em>›</em>
                 </div>
                 <div class="app-menu-item">
                   <div class="app-menu-icon">💬</div>
                   <div>
-                    <strong>Dialogs</strong>
-                    <span>Learn practical conversations</span>
+                    <strong>Dialogs &amp; Stories</strong>
+                    <span>Tap any word for instant meaning</span>
                   </div>
                   <em>›</em>
                 </div>
@@ -1078,8 +1175,10 @@
 
               <div class="app-bottom-nav" aria-label="App navigation preview">
                 <span class="active">Home</span>
+                <span>Grammar</span>
+                <span>Exams</span>
                 <span>Games</span>
-                <span>Dictionary</span>
+                <span>Dict</span>
               </div>
             </div>
           </div>
@@ -1094,13 +1193,13 @@
         <div class="about-grid">
           <div class="card text-block">
             <p>
-              Paathbook Bhasa helps learners improve naturally through reading,
+              Pathbook Bhasa helps learners improve naturally through reading,
               listening and interactive practice instead of memorizing random words.
             </p>
             <p>
-              Stories, dialogs and vocabulary are connected to an instant dictionary,
-              pronunciation support and revision games, so every reading session becomes
-              language practice.
+              Stories, dialogs, grammar and full mock exams are connected to an instant
+              dictionary, pronunciation support, spaced repetition (SRS) and online
+              challenges — while staying 100% guest-first and offline-ready.
             </p>
           </div>
           <div class="card flow-card" aria-label="Learning philosophy">
@@ -1219,24 +1318,95 @@
           <article class="card feature-card">
             <div class="feature-icon">🎮</div>
             <h3>Interactive Games</h3>
-            <p>Practice vocabulary with quick, focused games.</p>
+            <p>Practice vocabulary, listening and sentences with focused games.</p>
             <div class="mini-list">
               <span>Match Pairs</span>
               <span>Flashcards</span>
               <span>Listening Quiz</span>
               <span>Sentence Builder</span>
+              <span>Dictation</span>
+              <span>Daily Puzzle</span>
+              <span>Word Chain</span>
+              <span>Situations</span>
               <span>Vocabulary Adventure</span>
             </div>
           </article>
           <article class="card feature-card">
-            <div class="feature-icon">⭐</div>
-            <h3>Saved Words</h3>
-            <p>Save vocabulary for later review.</p>
+            <div class="feature-icon">🧠</div>
+            <h3>Grammar, Kanji &amp; SRS</h3>
+            <p>Conjugation tables, 100+ JLPT N5/N4 Kanji, placement tests, Word of the Day streaks and spaced repetition review.</p>
           </article>
           <article class="card feature-card">
             <div class="feature-icon">🔊</div>
-            <h3>Pronunciation</h3>
-            <p>Native pronunciation support.</p>
+            <h3>Pronunciation &amp; Audio</h3>
+            <p>Native text-to-speech playback, adjustable speed, listening packs and built-in Voice &amp; Audio Check.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Notices &amp; Official Portals</h3>
+            <p>Two clean tabs — Notices &amp; Portals — opening HRD Korea, EPS-ID, EPS Nepal, JFT-Basic, JLPT, NAT &amp; IELTS ad-free inside the app.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="exams" aria-labelledby="exams-title">
+        <div class="section-header">
+          <span class="section-kicker">Exam Preparation</span>
+          <h2 id="exams-title">Full mock exams &amp; offline drills across 8 tracks.</h2>
+          <p>All bundled mock tests work offline with Save &amp; Resume drafts, exam settings (font scale S–XL, speed, auto-advance) and a Weakness Notebook.</p>
+        </div>
+        <div class="exam-grid">
+          <article class="card exam-card">
+            <h3>🇰🇷 Korea</h3>
+            <p><strong>EPS-TOPIK (UBT)</strong> &amp; <strong>TOPIK I</strong> mocks, listening packs, 14-plate Color Vision check, Workplace Signs &amp; Tools, Tile Builder, Interview practice, and Korea Culture &amp; Visa Guide.</p>
+            <div class="mini-list">
+              <span>EPS-TOPIK</span>
+              <span>TOPIK I</span>
+              <span>Color Vision</span>
+            </div>
+          </article>
+          <article class="card exam-card">
+            <h3>🇯🇵 Japan</h3>
+            <p><strong>JLPT N5</strong>, <strong>JLPT N4</strong>, <strong>NAT 5Q</strong> &amp; <strong>JFT-Basic</strong> mocks, Kanji explorer, listening drills, Tile Builder, Interview practice, and Japan Life &amp; COE Guide.</p>
+            <div class="mini-list">
+              <span>JLPT N5/N4</span>
+              <span>NAT 5Q</span>
+              <span>JFT-Basic</span>
+            </div>
+          </article>
+          <article class="card exam-card">
+            <h3>🇬🇧 IELTS</h3>
+            <p><strong>Academic</strong> &amp; <strong>General Training</strong> mocks, reading passages, Speaking cue-card simulator, Writing model library, Band Calculator, and strategy guides.</p>
+            <div class="mini-list">
+              <span>Academic</span>
+              <span>General</span>
+              <span>Band 0–9.0</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="online-arena" aria-labelledby="arena-title">
+        <div class="section-header">
+          <span class="section-kicker">Multiplayer &amp; Rankings <span class="online-pill">ONLINE</span></span>
+          <h2 id="arena-title">Compete with real learners — optional free sign-in.</h2>
+          <p>Offline study never requires an account. Sign in with Google only when you want to race live opponents, join weekly rankings, or back up your summary.</p>
+        </div>
+        <div class="arena-panel">
+          <article class="arena-card">
+            <div class="feature-icon">⚔</div>
+            <h3>Live 1v1 Speed Duel</h3>
+            <p>Match with another learner in the same exam track, preview their level in a 3-second VS card, and race 10 identical questions — with automatic Ghost Battle fallback after 12s.</p>
+          </article>
+          <article class="arena-card">
+            <div class="feature-icon">📡</div>
+            <h3>Weekly Live Arena</h3>
+            <p>One fair first-attempt ranked mock per week across Korean, Japanese and IELTS tracks — zero score spamming, live countdown to Sunday close.</p>
+          </article>
+          <article class="arena-card">
+            <div class="feature-icon">🏆</div>
+            <h3>Top-50 Rankings &amp; Cloud Sync</h3>
+            <p>Hourly-refreshed leaderboards displaying accuracy % (or IELTS Band) with last-updated time, plus minimal Cloud Progress Sync and one-tap account deletion.</p>
           </article>
         </div>
       </section>
@@ -1292,7 +1462,7 @@
 
       <section class="section" id="why" aria-labelledby="why-title">
         <div class="section-header">
-          <span class="section-kicker">Why Paathbook Bhasa</span>
+          <span class="section-kicker">Why Pathbook Bhasa</span>
           <h2 id="why-title">Built for learners who want language to feel useful quickly.</h2>
         </div>
         <div class="why-grid">
@@ -1345,20 +1515,20 @@
             <p>Study from the browser.</p>
           </article>
           <article class="card coming-card">
+            <h3>iOS App Store</h3>
+            <p>Coming to iPhone &amp; iPad.</p>
+          </article>
+          <article class="card coming-card">
             <h3>AI Grammar Assistant</h3>
             <p>Ask grammar questions in context.</p>
           </article>
           <article class="card coming-card">
+            <h3>More Study Packs</h3>
+            <p>Modular downloadable offline packs.</p>
+          </article>
+          <article class="card coming-card">
             <h3>More Languages</h3>
             <p>New learning paths over time.</p>
-          </article>
-          <article class="card coming-card">
-            <h3>Daily Challenges</h3>
-            <p>Short practice goals.</p>
-          </article>
-          <article class="card coming-card">
-            <h3>Cloud Sync</h3>
-            <p>Keep saved words and progress synced.</p>
           </article>
         </div>
       </section>
@@ -1370,26 +1540,28 @@
         </div>
         <div class="faq-list">
           <details class="card">
-            <summary>What languages are supported?</summary>
-            <p>Paathbook Bhasa supports English, Nepali, Hindi, Japanese and Korean.</p>
+            <summary>What languages and exams are supported?</summary>
+            <p>Pathbook Bhasa supports English, Nepali, Hindi, Japanese and Korean, with full mock prep for EPS-TOPIK (UBT), TOPIK I, JLPT N5/N4, NAT 5Q, JFT-Basic, IELTS Academic and IELTS General.</p>
+          </details>
+          <details class="card">
+            <summary>Do I need to create an account?</summary>
+            <p>No. All offline reading, games, dictionary and bundled mock tests work 100% in Guest mode. Optional Google Sign-In is only needed for Online Arena (Live 1v1, Weekly Live Arena, Rankings) and minimal Cloud Progress Sync.</p>
           </details>
           <details class="card">
             <summary>Does the app work offline?</summary>
-            <p>The app is designed with an offline-first architecture so learning content can remain available where
-              supported.</p>
+            <p>Yes. Core lessons, dictionaries, games, Ghost Battle, and all bundled mock exams work offline, with Save &amp; Resume drafts so you never lose progress.</p>
           </details>
           <details class="card">
-            <summary>Can I learn multiple languages?</summary>
-            <p>Yes. You can choose a known language and a learning language, then switch learning paths as needed.</p>
+            <summary>How do Live 1v1 and Weekly Rankings work?</summary>
+            <p>Live 1v1 pairs two signed-in learners from the same exam track for a 10-question real-time race (or switches smoothly to offline Ghost Battle after 12 seconds). Weekly Live Arena allows one fair ranked attempt per week, and Top-50 Rankings refresh automatically every hour.</p>
           </details>
           <details class="card">
-            <summary>Is pronunciation available?</summary>
-            <p>Yes. Paathbook Bhasa includes pronunciation support for vocabulary and learning content.</p>
+            <summary>Is Pathbook Bhasa affiliated with HRD Korea, EPS Nepal, JLPT or IELTS?</summary>
+            <p>No. Pathbook Bhasa is an independent study app. Official portal links inside the app open the genuine third-party websites ad-free so you can always verify dates, results and fees directly.</p>
           </details>
           <details class="card">
-            <summary>How does Vocabulary Adventure work?</summary>
-            <p>Users unlock themed levels, learn vocabulary, and complete practice games to reinforce what they studied.
-            </p>
+            <summary>How can I delete my account?</summary>
+            <p>Open the left Menu Drawer → Profile Card → Delete Account inside the app, or visit our <a href="delete-account/">Account Deletion page</a> anytime.</p>
           </details>
         </div>
       </section>
@@ -1397,15 +1569,35 @@
       <section class="section" id="contact" aria-labelledby="contact-title">
         <div class="card contact-card">
           <div>
-            <span class="section-kicker">Contact</span>
+            <span class="section-kicker">Contact &amp; Socials</span>
             <h2 id="contact-title">Support and official links.</h2>
-            <p>Reach the Paathbook team for Bhasa support, website questions and future social updates.</p>
+            <p>Reach the Pathbook Bhasa team for support, feedback, exam updates and community announcements.</p>
           </div>
           <div class="contact-list">
-            <a href="mailto:dipendrabogati1776@gmail.com">dipendrabogati1776@gmail.com</a>
-            <a href="../">paathbook.com</a>
-            <a href="https://www.facebook.com/paathbook.support" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <span>Future social links coming soon</span>
+            <a class="social-link-row" href="https://www.facebook.com/paathbook.support" target="_blank" rel="noopener noreferrer">
+              <strong>Facebook</strong>
+              <small>Primary support →</small>
+            </a>
+            <a class="social-link-row" href="https://www.instagram.com/support.paathbook.app/?hl=en" target="_blank" rel="noopener noreferrer">
+              <strong>Instagram</strong>
+              <small>@support.paathbook.app →</small>
+            </a>
+            <a class="social-link-row" href="https://www.tiktok.com/@paathbook.support?_r=1&amp;_t=ZS-97kzYjLU9g4" target="_blank" rel="noopener noreferrer">
+              <strong>TikTok</strong>
+              <small>@paathbook.support →</small>
+            </a>
+            <a class="social-link-row" href="https://www.linkedin.com/in/dipendrabogati/" target="_blank" rel="noopener noreferrer">
+              <strong>LinkedIn</strong>
+              <small>Developer profile →</small>
+            </a>
+            <a class="social-link-row" href="mailto:dipendrabogati1776@gmail.com">
+              <strong>Email</strong>
+              <small>dipendrabogati1776@gmail.com</small>
+            </a>
+            <a class="social-link-row" href="../">
+              <strong>Website</strong>
+              <small>paathbook.com →</small>
+            </a>
           </div>
         </div>
       </section>
@@ -1416,10 +1608,11 @@
         <div class="footer-links">
           <a href="privacy-policy/">Privacy Policy</a>
           <a href="terms/">Terms</a>
+          <a href="delete-account/">Delete Account</a>
           <a href="#contact">Support</a>
           <a href="#contact">Contact</a>
         </div>
-        <div>© Paathbook</div>
+        <div>© Pathbook Bhasa</div>
       </div>
     </footer>
   </div>
