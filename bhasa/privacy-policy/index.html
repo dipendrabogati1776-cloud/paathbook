@@ -222,7 +222,7 @@
         PAATHBOOK BHASA respects your privacy. This Privacy Policy explains what
         information we collect, how we use it, and your rights when using our application.
       </p>
-      <p class="effective-date">Effective Date: December 10, 2026</p>
+      <p class="effective-date">Effective Date: December 24, 2026</p>
     </header>
 
     <div class="policy container">
@@ -238,38 +238,61 @@
 
       <section class="card" aria-labelledby="information-we-collect">
         <h2 id="information-we-collect">2. Information We Collect</h2>
-        <p>PAATHBOOK BHASA does not require an account. The app stores the following locally on your device:</p>
+        <p>
+          PAATHBOOK BHASA is guest-first: all core offline learning features work without an
+          account. The app stores the following locally on your device:
+        </p>
         <ul>
-          <li>Learning progress, exam attempts and results</li>
+          <li>Learning progress, exam attempts, saved drafts and results</li>
           <li>Saved vocabulary and review history</li>
           <li>Game history</li>
           <li>Language preferences and settings</li>
-          <li>Offline learning data</li>
+          <li>Offline learning data and downloaded study packs</li>
         </ul>
         <div class="note">
-          This information remains on your device. It is not uploaded to our servers.
+          If you stay in Guest mode, your study records remain on your device. Only an anonymous
+          install/force-update count (random install ID, app version, build number, platform and
+          locale — no screen tracking) is sent once on first install or mandatory update.
         </div>
         <p>
-          Our advertising partners automatically collect some device information when ads are
-          shown. See section 5 (Advertising) for details.
+          Our advertising partners also automatically collect some device information when ads
+          are shown. See section 5 (Advertising) for details.
         </p>
       </section>
 
       <section class="card" aria-labelledby="personal-information">
-        <h2 id="personal-information">3. Personal Information</h2>
+        <h2 id="personal-information">3. Optional Account &amp; Personal Information</h2>
+        <p>
+          Signing in with <strong>Google Sign-In (OAuth 2.0)</strong> is completely optional and
+          only required if you choose to use Cloud Progress Sync or the Online Arena (Live 1v1
+          duels, Weekly Live Arena, and Top-50 Rankings). When you sign in, we collect:
+        </p>
+        <ul>
+          <li>Name (display name shown to opponents in Live 1v1 and on Weekly Top-50 Rankings)</li>
+          <li>Email address (used only for account management — never displayed publicly)</li>
+          <li>Profile photo URL (shown only inside your own account profile and drawer)</li>
+          <li>Unique Firebase user ID (UID)</li>
+        </ul>
         <p>We do not ask for or collect:</p>
         <ul>
-          <li>Name</li>
-          <li>Email address</li>
           <li>Phone number</li>
           <li>Physical address</li>
           <li>Government identification</li>
         </ul>
         <p>
+          When you opt into <strong>Cloud Progress Sync</strong>, only a compact summary document
+          is stored in Cloud Firestore (best/average score per exam track, mock count, streak
+          days, and total study minutes — not raw answer sheets). When you enter a
+          <strong>Weekly Live Arena</strong> exam, your score, accuracy, completion time and
+          display name are stored so weekly rankings can be computed. <strong>Live 1v1</strong>
+          matches store temporary room state (display name, tier summary, live scores and
+          question progress) in Firebase Realtime Database and are removed after the match ends.
+        </p>
+        <p>
           If you choose to send a bug report or feature request from inside the app, we receive
           what you type, together with the app version, your device's operating system, your
-          language settings and an anonymous app identifier. Please do not include personal
-          details in these messages.
+          language settings and an anonymous app identifier. Please do not include sensitive
+          personal details in these messages.
         </p>
       </section>
 
@@ -355,15 +378,24 @@
       </section>
 
       <section class="card" aria-labelledby="internet-usage">
-        <h2 id="internet-usage">7. Internet Usage</h2>
+        <h2 id="internet-usage">7. Internet Usage &amp; Official Portals</h2>
         <p>The application accesses the internet to:</p>
         <ul>
           <li>Load ads.</li>
-          <li>Download new and corrected exam papers, and check for app updates.</li>
+          <li>Download new exam papers, notices, optional study packs, and check for app updates.</li>
+          <li>Authenticate optional Google Sign-In, sync compact exam summaries, and power Live 1v1, Weekly Live Arena, and Top-50 Rankings.</li>
+          <li>Send optional topic notifications (notices and live exam alerts) and fetch Remote Config feature toggles.</li>
+          <li>Record an anonymous first-install or force-update count (no screen tracking).</li>
           <li>Retrieve dictionary information when a word is unavailable locally.</li>
           <li>Send bug reports or feature requests that you choose to submit.</li>
         </ul>
-        <p>Most learning features also work offline.</p>
+        <p>
+          The app also links to official third-party exam portals (such as HRD Korea, EPS-ID,
+          EPS Nepal, JFT-Basic, JLPT, NAT, and IELTS) inside an ad-free in-app browser.
+          PAATHBOOK BHASA is an independent study app and is not affiliated with any government
+          or testing organization. External websites follow their own privacy policies.
+        </p>
+        <p>Most core learning features also work offline.</p>
       </section>
 
       <section class="card" aria-labelledby="ai-services">
@@ -383,10 +415,14 @@
           <li>Google AdMob (advertising)</li>
           <li>Unity Ads (advertising, through AdMob mediation)</li>
           <li>Google User Messaging Platform (ad consent)</li>
-          <li>Firebase / Cloud Firestore (exam content updates and app update checks)</li>
+          <li>Google Sign-In / Firebase Authentication (optional OAuth login)</li>
+          <li>Firebase Cloud Firestore (compact cloud summary sync, weekly live exams, leaderboards, exam content updates, and app update checks)</li>
+          <li>Firebase Realtime Database (temporary Live 1v1 duel rooms)</li>
+          <li>Firebase Cloud Messaging, Remote Config &amp; App Check (optional alerts, feature toggles, and abuse protection)</li>
+          <li>GitHub Pages (static public notices and optional study pack manifest)</li>
           <li>Google Gemini API (dictionary fallback)</li>
-          <li>Google Apps Script (receiving feedback you submit)</li>
-          <li>Google Play Services (application distribution)</li>
+          <li>Google Apps Script / Google Sheets (feedback you submit and anonymous install/force-update counts)</li>
+          <li>Google Play Services &amp; In-App Review (app distribution and ratings)</li>
         </ul>
         <p>
           These services may process technical information such as your IP address and device
@@ -408,15 +444,24 @@
       </section>
 
       <section class="card" aria-labelledby="data-retention">
-        <h2 id="data-retention">11. Data Retention and Deletion</h2>
+        <h2 id="data-retention">11. Data Retention and Account Deletion</h2>
         <p>
-          Learning data stays on your device until you clear the app's data or uninstall the app.
-          Feedback you send is kept only as long as needed to handle it; you can ask us to delete
-          it by contacting us.
+          Local learning data stays on your device until you clear the app's data or uninstall
+          the app. Optional cloud profile and synced summary data are kept while your account
+          exists. Ephemeral Live 1v1 room data is removed automatically after matches end or
+          disconnect.
         </p>
         <p>
-          Data collected by advertising partners is kept according to their own policies. You can
-          reset your advertising ID at any time from your device settings.
+          You can permanently delete your account and synced cloud profile at any time directly
+          inside the app (<strong>Menu Drawer → Profile Card → Delete Account</strong>), or by
+          following the instructions at:
+        </p>
+        <p><a href="https://paathbook.com/bhasa/delete-account/">https://paathbook.com/bhasa/delete-account/</a></p>
+        <p>
+          Feedback you send is kept only as long as needed to handle it; you can ask us to delete
+          it (or remove your name from any previously published weekly leaderboard snapshot) by
+          emailing us. Data collected by advertising partners is kept according to their own
+          policies, and you can reset your advertising ID anytime in device settings.
         </p>
       </section>
 
