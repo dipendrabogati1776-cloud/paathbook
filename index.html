@@ -4,259 +4,1261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaathBook – Learn Smarter, Read Better</title>
+  <meta name="description"
+    content="PaathBook is Nepal's offline-first study and competitive exam prep app with 17,500+ questions, timed mocks, verified IQ shortcuts, official exam notices/forms/results, school notes, Doc Studio scanner, and an offline dictionary." />
+  <title>PaathBook — Nepal Exam Prep, Notes &amp; Study Companion</title>
+  <link rel="icon" type="image/png" href="assets/app_icon.png" />
 
   <style>
     :root {
-      --primary: #7c4dff;
-      --soft: rgba(124, 77, 255, 0.15);
-      --text-dark: #2c2c2c;
-      --text-light: #555;
-      --white: #ffffff;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f0effa;
+      --text: #161822;
+      --muted: #5a6072;
+      --primary: #6d4aff;
+      --primary-dark: #5432e6;
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.1);
+      --orange: #ea580c;
+      --orange-soft: rgba(234, 88, 12, 0.1);
+      --border: rgba(22, 24, 34, 0.08);
+      --shadow-sm: 0 8px 24px rgba(22, 24, 34, 0.05);
+      --shadow-lg: 0 24px 64px rgba(38, 28, 92, 0.12);
+      --radius: 20px;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(to bottom, var(--soft), #ffffff);
-      color: var(--text-dark);
-      line-height: 1.7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(109, 74, 255, 0.12), transparent 32rem),
+        radial-gradient(circle at 92% 4%, rgba(13, 148, 136, 0.1), transparent 28rem),
+        var(--bg);
+      line-height: 1.6;
+      overflow-x: clip;
     }
 
-    .site-header {
-      text-align: center;
-      padding: 48px 18px 24px;
-    }
-
-    .site-header .brand-name {
-      display: block;
-      color: var(--primary);
-      font-size: 48px;
-      font-weight: 800;
-      line-height: 1.1;
-      text-decoration: none;
-    }
-
-    .site-header .brand-subtitle {
-      display: block;
-      color: var(--text-light);
-      font-size: 16px;
-      font-weight: 500;
-      margin-top: 6px;
-    }
-
-    @media (max-width: 700px) {
-      .site-header .brand-name {
-        font-size: 36px;
-      }
+    a {
+      color: inherit;
     }
 
     .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 28px 18px 60px;
+      width: min(1140px, calc(100% - 36px));
+      margin: 0 auto;
     }
 
-    .header {
-      text-align: center;
-      margin-bottom: 48px;
+    /* ── Header ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(246, 247, 251, 0.86);
+      border-bottom: 1px solid var(--border);
     }
 
-    .app-name {
-      font-size: 38px;
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
       font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      box-shadow: 0 6px 16px rgba(109, 74, 255, 0.22);
+      object-fit: cover;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
       color: var(--primary);
     }
 
-    .tagline {
-      font-size: 17px;
-      color: var(--text-light);
-      margin-top: 6px;
+    .nav-cta {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(109, 74, 255, 0.25);
     }
 
-    .card {
-      background: var(--white);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      margin-bottom: 26px;
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid rgba(109, 74, 255, 0.22);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(36px, 5.2vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    h1 span {
+      background: linear-gradient(125deg, var(--primary) 0%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      font-size: 17.5px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 0 28px;
+    }
+
+    .store-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .store-row a {
+      display: inline-flex;
+      border-radius: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .store-row a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(22, 24, 34, 0.16);
+    }
+
+    .store-row img {
+      height: 52px;
+      display: block;
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .trust-pills span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* ── Phone Mockup ── */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 344px;
+      background: #14151e;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .phone-screen {
+      background: #f4f6f9;
+      border-radius: 28px;
+      padding: 18px 14px 16px;
+      overflow: hidden;
+    }
+
+    .phone-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .phone-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .mock-notice-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .mock-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .mock-notice-card strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .mock-notice-card small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .mock-badge {
+      background: #e11d48;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+
+    .mock-goal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin: 4px 2px 8px;
+    }
+
+    .mock-countdown {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--teal);
+      background: #fff;
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .mock-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+
+    .chip-orange {
+      background: var(--orange-soft);
+      border-color: rgba(234, 88, 12, 0.28);
+      color: #9a3412;
+    }
+
+    .chip-teal {
+      background: var(--teal-soft);
+      border-color: rgba(13, 148, 136, 0.28);
+      color: #115e59;
+    }
+
+    .chip-indigo {
+      background: rgba(79, 70, 229, 0.1);
+      border-color: rgba(79, 70, 229, 0.25);
+      color: #3730a3;
+    }
+
+    .mock-exam-card {
+      background: #fff;
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .mock-exam-card strong {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.25;
+    }
+
+    .mock-exam-card small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .mock-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      text-align: center;
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px 4px;
+      margin-top: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #64748b;
+      border: 1px solid var(--border);
+    }
+
+    .mock-tabs .active {
+      color: var(--primary);
+    }
+
+    /* ── Stats Ribbon ── */
+    .stats {
+      margin: 20px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* ── Sections ── */
+    section.block {
+      padding: 64px 0 12px;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
     }
 
     h2 {
-      color: var(--primary);
-      margin-top: 0;
+      margin: 0 0 10px;
+      font-size: clamp(27px, 3.8vw, 38px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--muted);
+    }
+
+    /* ── Exam Goals Grid ── */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .exam-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .exam-tile strong {
+      display: block;
+      font-size: 14.5px;
+      line-height: 1.25;
+    }
+
+    .exam-tile small {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    /* ── IQ Highlight Split ── */
+    .iq-card {
+      background: var(--surface);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero > *,
+    .iq-card > *,
+    .eco-grid > *,
+    .trust-grid > * {
+      min-width: 0;
+    }
+
+    .iq-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+
+    .iq-list li {
+      font-size: 14.5px;
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .iq-list li::before {
+      content: "✓";
+      color: var(--teal);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .iq-preview {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .iq-preview img {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .iq-preview small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* ── Feature Bento ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
       font-size: 22px;
+      background: var(--surface-soft);
+      margin-bottom: 14px;
     }
 
-    p {
-      font-size: 15.5px;
-      color: var(--text-light);
-      margin: 10px 0;
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 17.5px;
     }
 
-    ul {
-      padding-left: 18px;
+    .feature-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
     }
 
-    ul li {
-      margin-bottom: 6px;
-      font-size: 15.5px;
-      color: var(--text-light);
+    /* ── Ecosystem Cards ── */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .cta {
+    .eco-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .eco-card.bhasa {
+      border-color: rgba(109, 74, 255, 0.28);
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 18rem),
+        var(--surface);
+    }
+
+    .eco-card.kids {
+      border-color: rgba(255, 140, 0, 0.28);
+      background:
+        radial-gradient(circle at top right, rgba(255, 180, 50, 0.14), transparent 18rem),
+        var(--surface);
+    }
+
+    .eco-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .eco-head img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+    }
+
+    .eco-head h3 {
+      margin: 0 0 2px;
+      font-size: 21px;
+    }
+
+    .eco-head small {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .eco-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .eco-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-orange {
+      background: #ea580c;
+      color: #fff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* ── Trust / Disclaimer ── */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-card.warn {
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .trust-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .trust-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      padding: 32px 0 42px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-links {
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: 16px;
       flex-wrap: wrap;
-      margin-top: 30px;
+      gap: 8px 20px;
+      margin-bottom: 12px;
     }
 
-    .cta a {
+    .footer-links a {
+      color: var(--primary-dark);
       text-decoration: none;
-      background: transparent;
-      /* ✅ remove purple bg */
-      padding: 0;
-      /* ✅ remove extra space */
-      border-radius: 0;
-      display: inline-block;
+      font-weight: 600;
     }
 
-    .cta a img {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .footer-links a:hover {
+      text-decoration: underline;
     }
 
-    .cta a:hover img {
-      transform: scale(1.03);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    @media (max-width: 920px) {
+      .hero,
+      .iq-card,
+      .eco-grid,
+      .trust-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
+    @media (max-width: 640px) {
+      .container {
+        width: calc(100% - 28px);
+      }
 
-    .links {
-      text-align: center;
-      margin-top: 26px;
-      font-size: 14px;
-    }
+      .nav-inner {
+        gap: 12px;
+      }
 
-    .links a {
-      color: var(--primary);
-      text-decoration: none;
-      margin: 0 10px;
-      font-weight: 500;
-    }
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
 
-    .links + .links {
-      margin-top: 12px;
-    }
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
 
-    .links a,
-    .links-label {
-      display: inline-block;
-      margin-bottom: 6px;
-    }
+      .hero {
+        padding-top: 32px;
+        gap: 28px;
+      }
 
-    .links-label {
-      color: #777;
-      margin-right: 2px;
-    }
+      .store-row img {
+        height: 46px;
+      }
 
-    .footer {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 14px;
-      color: #777;
+      .feature-grid,
+      .iq-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .iq-card {
+        padding: 22px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <header class="site-header">
-    <span class="brand-name">PaathBook</span>
-    <span class="brand-subtitle">Learn Smarter, Read Better</span>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <img src="assets/app_icon.png" alt="PaathBook icon" />
+        <span>
+          PaathBook
+          <small>Learn Smarter, Read Better</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#exams">Exams</a>
+        <a href="#iq-tricks">IQ Tricks</a>
+        <a href="#features">Features</a>
+        <a href="#apps">Our Apps</a>
+        <a href="#download" class="nav-cta">Get the App</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="container">
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="download">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          NEPAL'S OFFLINE-FIRST STUDY &amp; EXAM APP
+        </div>
+        <h1>Master Nepal's Exams. <span>Study Smarter Offline.</span></h1>
+        <p class="hero-copy">
+          Prepare for Lok Sewa (PSC), Driving Licence (Likhit), SEE, IOE, MECEE-BL, TSC,
+          NHPC/NNC, Police, and Banking with <strong>17,500+ offline questions</strong>,
+          timed mock exams, verified IQ shortcuts, official forms &amp; results, notes,
+          and a built-in Doc Studio scanner.
+        </p>
 
-    <!-- About -->
-    <div class="card">
-      <h2>About PaathBook</h2>
-      <p>
-        PaathBook is an educational learning app designed for school students
-        and self-learners who prefer studying in Nepali and English.
-      </p>
-      <p>
-        The app focuses on simplicity, readability, and a distraction-free
-        learning experience.
-      </p>
+        <div class="store-row">
+          <a href="https://play.google.com/store/apps/details?id=com.paathbook.app" target="_blank"
+            rel="noopener noreferrer">
+            <img src="assets/google-play-badge.png" alt="Get it on Google Play" />
+          </a>
+          <a href="https://apps.apple.com/app/id6760779307" target="_blank" rel="noopener noreferrer">
+            <img src="assets/app-store-badge.svg" alt="Download on the App Store" />
+          </a>
+        </div>
+
+        <div class="trust-pills">
+          <span>🔒 No login required</span>
+          <span>📶 Works offline</span>
+          <span>🇳🇵 Nepali &amp; English</span>
+        </div>
+      </div>
+
+      <!-- Phone Preview -->
+      <div class="phone-wrap" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-bar">
+              <span>☰</span>
+              <span>Exams</span>
+              <span>🔍</span>
+            </div>
+            <div class="phone-meta">17,572 questions available offline</div>
+
+            <div class="mock-notice-card">
+              <div class="mock-icon">📢</div>
+              <div>
+                <strong>Notices, forms &amp; results</strong>
+                <small>Apply online, results &amp; official links</small>
+              </div>
+              <span class="mock-badge">3</span>
+            </div>
+
+            <div class="mock-goal-head">
+              <span>🏛️ Lok Sewa (PSC)</span>
+              <span class="mock-countdown">📅 Set exam date</span>
+            </div>
+            <div class="mock-chips">
+              <span class="chip chip-orange">Apply Online ↗</span>
+              <span class="chip chip-teal">Results &amp; Notices ↗</span>
+              <span class="chip chip-indigo">Budget &amp; Survey ↗</span>
+            </div>
+
+            <div class="mock-exam-card">
+              <div class="mock-icon">📋</div>
+              <div>
+                <strong>Lok Sewa Preliminary (Unified)</strong>
+                <small>50 questions · 45 min · Pass 45/100</small>
+              </div>
+            </div>
+            <div class="mock-exam-card">
+              <div class="mock-icon">🧠</div>
+              <div>
+                <strong>Lok Sewa Mental Ability Test</strong>
+                <small>25 questions · 30 min · Pass 20/50</small>
+              </div>
+            </div>
+            <div class="mock-exam-card">
+              <div class="mock-icon">📐</div>
+              <div>
+                <strong>Logical &amp; Spatial Reasoning</strong>
+                <small>30 questions · 35 min · Review included</small>
+              </div>
+            </div>
+
+            <div class="mock-tabs">
+              <span class="active">Exams</span>
+              <span>Learn</span>
+              <span>Quiz</span>
+              <span>Docs</span>
+              <span>Dict</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <strong>17,500+</strong>
+        <span>Offline Exam Questions</span>
+      </div>
+      <div class="stat">
+        <strong>10</strong>
+        <span>Competitive Exam Goals</span>
+      </div>
+      <div class="stat">
+        <strong>31</strong>
+        <span>IQ &amp; Mental Ability Lessons</span>
+      </div>
+      <div class="stat">
+        <strong>0</strong>
+        <span>Logins Required</span>
+      </div>
     </div>
 
-    <!-- Features -->
-    <div class="card">
-      <h2>Key Features</h2>
-      <ul>
-        <li>Educational content in Nepali and English</li>
-        <li>PDF notes and study materials</li>
-        <li>General Knowledge (GK) lessons and quizzes</li>
-        <li>GK multiple-choice questions (MCQs) for practice</li>
-        <li>Simple and student-friendly dictionary</li>
-        <li>No login or signup required</li>
-        <li>Student-friendly and easy-to-use interface</li>
-        <li>Privacy-focused design</li>
-      </ul>
+    <!-- Exam Goals -->
+    <section class="block" id="exams">
+      <div class="section-head">
+        <span class="kicker">Exam Preparation</span>
+        <h2>10 Exam Tracks Built Around Nepal's Syllabus</h2>
+        <p>
+          Pick your target exam to unlock structured lessons, topic practice, endless practice,
+          countdown reminders, and official application &amp; result links.
+        </p>
+      </div>
+
+      <div class="exam-grid">
+        <div class="exam-tile">
+          <div class="exam-emoji">🏛️</div>
+          <div>
+            <strong>Lok Sewa (PSC)</strong>
+            <small>Kharidar, Nayab Subba, Officer &amp; IQ</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">⚙️</div>
+          <div>
+            <strong>Technical Lok Sewa</strong>
+            <small>Sub-Engineer, HA &amp; JTA tracks</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">🚗</div>
+          <div>
+            <strong>Driving Licence (Likhit)</strong>
+            <small>DoTM Category A/K &amp; B mocks</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">🎓</div>
+          <div>
+            <strong>After SEE Entrance</strong>
+            <small>Weekly model test, Science &amp; CTEVT</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">🏥</div>
+          <div>
+            <strong>Health Licence</strong>
+            <small>NHPC (HA) &amp; NNC (PCL Nursing)</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">📐</div>
+          <div>
+            <strong>Engineering (IOE)</strong>
+            <small>BE / BArch entrance preparation</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">🩺</div>
+          <div>
+            <strong>Medical (MECEE-BL)</strong>
+            <small>MBBS, BDS &amp; BSc Nursing</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">👩‍🏫</div>
+          <div>
+            <strong>Teaching Licence (TSC)</strong>
+            <small>Primary to secondary prep</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">🛡️</div>
+          <div>
+            <strong>Police / APF / Army</strong>
+            <small>Constable &amp; security exams</small>
+          </div>
+        </div>
+        <div class="exam-tile">
+          <div class="exam-emoji">🏦</div>
+          <div>
+            <strong>Banking Exams</strong>
+            <small>NRB, RBB &amp; NBL assistant links</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IQ Shortcuts Highlight -->
+    <section class="block" id="iq-tricks">
+      <div class="iq-card">
+        <div>
+          <span class="kicker">New Illustrated Lessons</span>
+          <h2>Solve IQ Questions Fast — With Verified Shortcuts</h2>
+          <p style="color: var(--muted); font-size: 15.5px; margin: 0;">
+            Stop counting shapes one by one. Our bilingual Nepali &amp; English mental ability
+            lessons teach accurate, tested exam shortcuts complete with clean diagrams and
+            caveats for when formulas apply.
+          </p>
+          <ul class="iq-list">
+            <li>Triangle boxes (k×2, 10b−2)</li>
+            <li>Floors &amp; nested triangles (4n+1)</li>
+            <li>Equal &amp; unequal grids (m×n)</li>
+            <li>Only rectangles &amp; stars (10, 8)</li>
+            <li>Clock water &amp; 0°/90°/180°</li>
+            <li>Calendar repeats (+28/+6/+11)</li>
+            <li>Dice clockwise face rule</li>
+            <li>Ranking overlap &amp; turns</li>
+          </ul>
+        </div>
+        <div class="iq-preview">
+          <img src="assets/iq-trick-sample.webp" alt="Two joined crossed squares showing 8 plus 8 plus 2 hidden equals 18 triangles" />
+          <small>Sample diagram from the Mental Ability lesson (English &amp; Nepali)</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="block" id="features">
+      <div class="section-head">
+        <span class="kicker">Everything In One App</span>
+        <h2>Built for Real Exam Prep &amp; Everyday Study</h2>
+        <p>
+          From checking official vacancy links to scanning handwritten notes into PDFs,
+          PaathBook keeps your entire study toolkit offline and fast.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>Timed Mocks &amp; Review</h3>
+          <p>
+            Real exam formats with negative marking, detailed answer review, topic practice,
+            endless practice, and countdown/reading reminders.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📢</div>
+          <h3>Official Notices, Forms &amp; Results</h3>
+          <p>
+            Quick-action links for PSC, DoTM, SEE/NTC, NEB, TSC, Police ORMS, NRB, IOE,
+            MEC, NHPC &amp; NNC — opened cleanly inside an in-app browser.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Notes, Guides &amp; CDC Books</h3>
+          <p>
+            Class 9–10 English, Science, Computer Science (C, C++, FOC), Writing, Math Formula
+            Library, Career Guidance after SEE, and CDC textbooks.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📄</div>
+          <h3>Doc Studio &amp; Scanner</h3>
+          <p>
+            Scan documents with your camera, extract text using OCR, crop and compress images,
+            and merge or export clean PDFs right on your phone.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3>Offline Dictionary &amp; Daily Tips</h3>
+          <p>
+            Look up words instantly without internet, and turn on optional daily GK, Hijje,
+            and dictionary word notifications.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🎮</div>
+          <h3>Quizzes &amp; Local Multiplayer</h3>
+          <p>
+            Practice GK (Samanya Gyan), Grammar, Hijje, Countries, Wars, and Statements solo
+            or challenge friends via nearby multiplayer.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sibling Apps Ecosystem -->
+    <section class="block" id="apps">
+      <div class="section-head">
+        <span class="kicker">The Pathbook Ecosystem</span>
+        <h2>More Learning Apps for Every Stage</h2>
+        <p>
+          Whether you're preparing for language visas or helping younger kids build early
+          foundations, explore our companion apps.
+        </p>
+      </div>
+
+      <div class="eco-grid">
+        <article class="eco-card bhasa">
+          <div class="eco-head">
+            <img src="assets/bhasa_app_icon.png" alt="Pathbook Bhasa icon" />
+            <div>
+              <h3>Pathbook Bhasa</h3>
+              <small>Korean · Japanese · English · Hindi · Nepali</small>
+            </div>
+          </div>
+          <p>
+            Reading-first language learning (Read → Tap → Understand) with EPS-TOPIK, TOPIK I,
+            JLPT, NAT, JFT-Basic &amp; IELTS mocks, Live 1v1 duels, Weekly Rankings, Kanji,
+            stories, dialogues, and an offline dictionary.
+          </p>
+          <div class="eco-actions">
+            <a class="btn btn-primary" href="/bhasa/">Explore Pathbook Bhasa →</a>
+            <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.pathbook.bhasa.app"
+              target="_blank" rel="noopener noreferrer">Google Play</a>
+          </div>
+        </article>
+
+        <article class="eco-card kids">
+          <div class="eco-head">
+            <img src="kids/assets/kids-icon.png" alt="Pathbook Kids icon" />
+            <div>
+              <h3>Pathbook Kids</h3>
+              <small>Ages 3–10 · Ad-Free · Nepal CDC &amp; CBSE</small>
+            </div>
+          </div>
+          <p>
+            Joyful, offline-ready early learning across 8 interactive worlds: Nepali, Hindi &amp;
+            English literacy, Phonics Lab, guided tracing, math, illustrated stories, EVS,
+            brain puzzles, creativity, and a math-gated Parent Zone.
+          </p>
+          <div class="eco-actions">
+            <a class="btn btn-orange" href="/kids/">Explore Pathbook Kids →</a>
+            <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.pathbook.kids.app"
+              target="_blank" rel="noopener noreferrer">Google Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Privacy & Disclaimer -->
+    <section class="block" id="privacy">
+      <div class="trust-grid">
+        <div class="trust-card">
+          <h3>🔒 Privacy First</h3>
+          <p>
+            No login or sign-up required. Questions, lessons, dictionary lookups, and Doc Studio
+            tools work locally on your device. Basic usage info and ads follow Google Play and
+            AdMob policies.
+          </p>
+        </div>
+        <div class="trust-card warn">
+          <h3>🏛️ Non-Government Affiliation</h3>
+          <p>
+            PaathBook is an independent educational platform and is not affiliated with,
+            endorsed by, or authorized by the Government of Nepal, PSC, DoTM, CDC, CTEVT, TSC,
+            Nepal Police, MEC, NHPC, NNC, IOE, or any government entity. Official links open the
+            genuine authoritative websites.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/bhasa/">Pathbook Bhasa</a>
+        <a href="/kids/">Pathbook Kids</a>
+        <a href="/election">2082 Election Result</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:dipendrabogati1776@gmail.com">Contact</a>
+        <a href="/admin">Admin</a>
+      </div>
+      <div>© 2026 PaathBook — Safe, offline-first learning for students</div>
     </div>
-
-    <!-- Privacy -->
-    <div class="card">
-      <h2>Privacy First</h2>
-      <p>
-        No login needed. We collect only basic usage information, and ads are
-        provided by third-party partners.
-      </p>
-      <p>
-        The app is designed to be safe for students and follows Google Play
-        and AdMob policies.
-      </p>
-    </div>
-
-    <!-- CTA -->
-    <div class="cta">
-      <a href="https://play.google.com/store/apps/details?id=com.paathbook.app" target="_blank"
-        rel="noopener noreferrer">
-        <img src="assets/google-play-badge.png" alt="Get it on Google Play" style="height: 56px;" />
-      </a>
-      <a href="https://apps.apple.com/app/id6760779307" target="_blank" rel="noopener noreferrer">
-        <img src="assets/app-store-badge.svg" alt="Download on the App Store" style="height: 56px;" />
-      </a>
-    </div>
-
-
-
-    <!-- Links -->
-    <div class="links">
-      <span class="links-label">Our apps:</span>
-      <a href="/bhasa/">Pathbook Bhasa</a>
-      <a href="/kids/">Pathbook Kids</a>
-      <a href="/election">2082 Election Result</a>
-    </div>
-    <div class="links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="mailto:dipendrabogati1776@gmail.com">Contact</a>
-      <a href="/admin">Admin</a>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-      © PaathBook — Safe learning for students
-    </div>
-
-  </div>
+  </footer>
 </body>
 
 </html>
